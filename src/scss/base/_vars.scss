@@ -1,0 +1,40 @@
+:root {
+  --container-width: 1304px;
+  --container-padding-mobile: 12px;
+  --container-padding-tablet: 72px;
+  --container-padding-laptop: 36px;
+
+  --card-gap-mobile: 16px;
+  --card-gap-tablet: 32px;
+
+  --card-padding-mobile: 16px;
+  --card-padding-tablet: 30px;
+
+  --font-main: "Open Sans", sans-serif;
+  --font-accent: "Playfair Display", serif;
+
+  --page-bg: #fff;
+  --text-color: #333;
+  --secondary-elem: #666;
+  --secondary-text: #999;
+  --card-bg: #f6f6f6;
+  --footer-bg: #eaeaea;
+
+  --accent-1: #a65cf0;
+  --accent-1-light: #c998fb;
+  --accent-1-dark: #7033ac;
+  --accent-1-back: #ebd1ff;
+  --accent-1-search: #f8efff;
+
+  --accent-2: #ff862f;
+  --accent-2-light: #fff5d1;
+  --accent-2-mid: #ffbd59;
+  --accent-2-dark: #bb370e;
+
+  --accent-3: #d5b986;
+}
+
+$desktop-size: 1365px;
+$laptop-size: 1023px;
+$tablet-size: 767px;
+$mobile-size: 575px;

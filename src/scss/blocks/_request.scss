@@ -1,0 +1,92 @@
+.request {
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+
+    @include mobile {
+      grid-template-columns: minmax(50%, 405px) minmax(187px, 1fr);
+      gap: 32px;
+    }
+
+    @include laptop {
+      grid-template-columns: minmax(405px, 1fr) minmax(514px, 624px);
+    }
+  }
+
+  &__title {
+    @include sectionTitle;
+    margin-bottom: 8px;
+  }
+
+  &__text {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--secondary-elem);
+  }
+
+  &__img {
+    @include mobile {
+      background-image: url(../../img/form-tablet.webp);
+      background-repeat: no-repeat;
+      background-size: contain;
+      background-position: center;
+    }
+
+    @include laptop {
+      background-image: url(../../img/form-laptop.webp);
+    }
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  &__input {
+    @include searchInput;
+    padding: 7px 18px;
+    line-height: 2.5;
+  }
+
+  &__request {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__btn {
+    @include coloredBtn;
+    padding: 19px 35px;
+    width: max-content;
+    font-weight: 600;
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__input {
+    @include checkbox;
+  }
+
+  &__agreement {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    font-size: 12px;
+
+    @include tablet {
+      font-size: 14px;
+    }
+  }
+
+  &__link {
+    @include agreementLink;
+    text-decoration-line: underline;
+  }
+}

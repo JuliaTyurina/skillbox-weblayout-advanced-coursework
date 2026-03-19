@@ -1,0 +1,41 @@
+.breadcrumb {
+  display: none;
+  margin-bottom: 32px;
+  list-style: none;
+
+  @include mobile {
+    display: flex;
+  }
+
+  &__list {
+    display: flex;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+
+    &::after {
+      content: "/";
+      margin: 0 5px;
+      color: #666;
+    }
+
+    &:last-child::after {
+      content: "";
+      margin: 0;
+    }
+
+    &--active {
+      color: var(--accent-1-dark);
+    }
+  }
+
+  &__link {
+    @include textLinkLight;
+    color: var(--secondary-text);
+  }
+}

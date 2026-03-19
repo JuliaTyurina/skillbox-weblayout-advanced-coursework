@@ -1,0 +1,190 @@
+.filter {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: span 2;
+
+  @include tablet {
+    grid-column: span 12;
+  }
+
+  @include desktop {
+    grid-column: span 3;
+    padding-bottom: 0;
+    grid-template-rows: subgrid;
+    grid-row: span 10;
+    row-gap: 0;
+  }
+
+  &__title {
+    grid-column: span 2;
+    margin-bottom: 24px;
+    font-family: var(--font-main);
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.3;
+
+    @include tablet {
+      grid-column: span 8;
+      margin-top: 0;
+    }
+
+    @include desktop {
+      grid-column: span 3;
+    }
+
+    &--mobile {
+      @include desktop {
+        display: none;
+      }
+    }
+
+    &--desktop {
+      display: none;
+      @include desktop {
+        grid-column: span 9;
+        display: block;
+        margin-bottom: 0;
+        grid-row: span 1;
+
+      }
+    }
+  }
+
+  &__subtitle {
+    display: none;
+
+    @include desktop {
+      grid-column: span 3;
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-color);
+    }
+  }
+
+  &__sections {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: span 2;
+    row-gap: 17px;
+
+    @include mobile {
+      grid-template-columns: subgrid;
+      justify-content: space-between;
+    }
+
+    @include tablet {
+      grid-column: span 12;
+    }
+
+    @include laptop {
+      grid-column: span 8;
+    }
+
+    @include desktop {
+      grid-column: span 3;
+      grid-row: 2/4;
+      row-gap: 26px;
+    }
+  }
+
+  &__section {
+    &--title {
+      margin-bottom: 10px;
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--secondary-elem);
+    }
+
+    &--color {
+      grid-column: span 3;
+
+      @include laptop {
+        grid-column: span 2;
+      }
+
+      @include desktop {
+        grid-column: span 3;
+      }
+    }
+
+    &--category {
+      grid-column: span 3;
+
+      @include laptop {
+        grid-column: span 2;
+      }
+
+      @include desktop {
+        grid-column: span 3;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  &__checkbox {
+    @include checkbox(20px, 20px);
+  }
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--secondary-elem);
+  }
+}
+
+.filter__price {
+  grid-column: span 2;
+
+  @include mobile {
+    grid-column: span 1;
+  }
+
+  @include tablet {
+    grid-column: span 6;
+  }
+
+  @include laptop {
+    grid-column: span 4;
+  }
+
+  @include desktop {
+    grid-column: span 3;
+  }
+
+  &--title {
+    margin-bottom: 4px;
+  }
+
+  &--range {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  &--label {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--secondary-elem);
+  }
+
+  &--input {
+    width: 86px;
+    padding: 4.5px 13px;
+    border: 1px solid var(--secondary-text);
+    border-radius: 2px;
+  }
+}

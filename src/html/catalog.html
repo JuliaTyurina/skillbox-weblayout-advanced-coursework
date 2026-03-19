@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог</title>
+    <link rel="icon" href="../img/favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:wght@900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/main.css" />
+</head>
+
+<body>
+    @@include('blocks/header.html')
+    <main class="main">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="breadcrumb">
+                <ul class="breadcrumb__list">
+                    <li class="breadcrumb__item">
+                        <a href="/" class="breadcrumb__link">Главная</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                        <a href="/catalog" class="breadcrumb__link">Каталог</a>
+                    </li>
+                    <li class="breadcrumb__item">
+                        <a href="/catalog/sofas" class="breadcrumb__link">Диваны</a>
+                    </li>
+                    <li class="breadcrumb__item breadcrumb__item--active" aria-current="page">
+                        Прямые диваны
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="goods">
+            <div class="container">
+                <div class="goods__wrapper">
+                    <aside class="filter">
+                        <h1 class="filter__title filter__title--mobile">Каталог</h1>
+                        <p class="filter__subtitle">
+                            Фильтровать по:
+                        </p>
+
+                        <div class="filter__sections">
+                            <section class="filter__section filter__section--color">
+                                <h2 class="filter__section--title">Цвет</h2>
+                                <ul class="filter__list">
+                                    <li class="filter__item">
+                                        <label for="color-brown" class="filter__label">
+                                            <input type="checkbox" id="color-brown" class="filter__checkbox--hidden">
+                                            <span class="filter__checkbox--visible"></span>
+                                            Коричневый
+                                        </label>
+                                    </li>
+                                    <li class="filter__item">
+                                        <label for="color-black" class="filter__label">
+                                            <input type="checkbox" id="color-black" class="filter__checkbox--hidden"
+                                                checked>
+                                            <span class="filter__checkbox--visible"></span>
+                                            Черный
+                                        </label>
+                                    </li>
+                                    <li class="filter__item">
+                                        <label for="color-blue" class="filter__label">
+                                            <input type="checkbox" id="color-blue" class="filter__checkbox--hidden">
+                                            <span class="filter__checkbox--visible"></span>
+                                            Синий
+                                        </label>
+                                    </li>
+                                    <li class="filter__item">
+                                        <label for="color-white" class="filter__label">
+                                            <input type="checkbox" id="color-white" class="filter__checkbox--hidden">
+                                            <span class="filter__checkbox--visible"></span>
+                                            Белый
+                                        </label>
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <section class="filter__section filter__section--category">
+                                <h2 class="filter__section--title">Категория</h2>
+                                <ul class="filter__list">
+                                    <li class="filter__item">
+                                        <label for="category-sofas" class="filter__label">
+                                            <input type="checkbox" id="category-sofas" class="filter__checkbox--hidden"
+                                                checked>
+                                            <span class="filter__checkbox--visible"></span>
+                                            Диваны
+                                        </label>
+                                    </li>
+                                    <li class="filter__item">
+
+                                        <label for="category-armchairs" class="filter__label">
+                                            <input type="checkbox" id="category-armchairs"
+                                                class="filter__checkbox--hidden">
+                                            <span class="filter__checkbox--visible"></span>
+                                            Кресла
+                                        </label>
+                                    </li>
+                                </ul>
+                            </section>
+
+                            <section class="filter__section filter__price">
+                                <h2 class="filter__section--title filter__price--title">Цена</h2>
+                                <div class="filter__price--range">
+                                    <label for="price-from" class="filter__price--label">от</label>
+                                    <input type="number" id="price-from" class="filter__price--input"
+                                        placeholder="2000">
+                                    <label for="price-to" class="filter__price--label">до</label>
+                                    <input type="number" id="price-to" class="filter__price--input"
+                                        placeholder="150 000">
+                                </div>
+                            </section>
+                        </div>
+
+                        <article class="promo-card">
+                            <div class="promo-card__wrapper">
+                                <img src="../img/promo-2-laptop.webp" alt="Фото промо-баннера" class="promo-card__img">
+                            </div>
+                            <div class="promo-card__descr">
+                                <div class="promo-card__heading">
+                                    <h4 class="promo-card__title">
+                                        Оксфорд 1950
+
+                                    </h4>
+                                    <p class="promo-card__text">
+                                        Новая коллекция изысканных кресел
+                                    </p>
+                                </div>
+
+                                <a href="#" class="promo-card__link">
+                                    <span class="promo-card__link--text">
+                                        В каталог
+                                    </span>
+                                    <span class="promo-card__btn">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22"
+                                            viewBox="0 0 22 22" fill="none">
+                                            <g clip-path="url(#clip0_59_913)">
+                                                <circle cx="11" cy="11" r="10" stroke="#A65CF0" stroke-width="2" />
+
+                                                <path d="M9.625 7.5625L13.0625 11L9.625 14.4375" stroke="#A65CF0"
+                                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_59_913">
+                                                    <rect width="22" height="22" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </article>
+                    </aside>
+
+                    <section class="catalog">
+                        <h1 class="filter__title filter__title--desktop">Каталог</h1>
+
+                        <div class="catalog__wrapper">
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-1.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">5,0</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван кожаный “R-94”</h3>
+                                    <p class="rating-card__price">
+                                        94 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-2.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,9</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван апартековый “T-75”</h3>
+                                    <p class="rating-card__price">
+                                        69 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-3.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,8</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван тканевый “D-31”</h3>
+                                    <p class="rating-card__price">
+                                        28 490 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-4.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,8</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван велюровый “Y-68”</h3>
+                                    <p class="rating-card__price">
+                                        22 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-5.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,8</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван из шинила “W-95”</h3>
+                                    <p class="rating-card__price">
+                                        22 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-6.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,8</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван флоковый “G-41”</h3>
+                                    <p class="rating-card__price">
+                                        17 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-7.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,8</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван шиниловый “V-43”</h3>
+                                    <p class="rating-card__price">
+                                        19 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-8.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,7</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван велюровый “S-99”</h3>
+                                    <p class="rating-card__price">
+                                        19 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                            <article class="catalog__card rating-card">
+                                <div class="rating-card__wrapper">
+                                    <img src="../img/rating-9.webp" alt="Фото товара" class="rating-card__img">
+                                </div>
+                                <div class="rating-card__descr">
+                                    <div class="rating-card__star star">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12"
+                                            viewBox="0 0 13 12" fill="none">
+                                            <path
+                                                d="M12.5798 4.22554L8.68268 3.67806L6.94055 0.264102C6.89297 0.170629 6.81469 0.0949614 6.71799 0.0489671C6.47547 -0.0667604 6.18077 0.0296792 6.05951 0.264102L4.31738 3.67806L0.420236 4.22554C0.312792 4.24038 0.214557 4.28934 0.139346 4.36352C0.0484205 4.45386 -0.00168366 4.5754 4.32016e-05 4.70142C0.00177006 4.82745 0.0551867 4.94766 0.148556 5.03563L2.96819 7.69291L2.30204 11.4452C2.28642 11.5324 2.29641 11.6222 2.33088 11.7043C2.36536 11.7864 2.42293 11.8575 2.49708 11.9095C2.57123 11.9616 2.65898 11.9925 2.75039 11.9988C2.8418 12.0051 2.9332 11.9865 3.01424 11.9452L6.50003 10.1736L9.98582 11.9452C10.081 11.9941 10.1915 12.0104 10.2974 11.9926C10.5645 11.9481 10.7441 11.7033 10.698 11.4452L10.0319 7.69291L12.8515 5.03563C12.9283 4.96293 12.9789 4.86798 12.9943 4.76412C13.0357 4.50447 12.8484 4.26412 12.5798 4.22554Z"
+                                                fill="#FF862F" />
+                                        </svg>
+                                        <span class="star__rate">4,7</span>
+                                    </div>
+                                    <h3 class="rating-card__title">Диван из кожзама “F-85”</h3>
+                                    <p class="rating-card__price">
+                                        26 990 руб
+                                    </p>
+                                    <a href="./product-card.html" class="rating-card__btn">Купить</a>
+                                </div>
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                    <nav class="pagination" aria-label="Пагинация">
+                        <ul class="pagination__list">
+                            <li class="pagination__item">
+                                <a href="#" class="pagination__link">1</a>
+                            </li>
+                            <li class="pagination__item">
+                                <a href="#" class="pagination__link">2</a>
+                            </li>
+                            <li class="pagination__item">
+                                <a href="#" class="pagination__link">3</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+
+    </main>
+    @@include('blocks/footer.html')
+</body>
+
+</html>

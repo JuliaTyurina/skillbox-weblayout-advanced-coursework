@@ -1,0 +1,125 @@
+.promo {
+  @include sectionGap;
+
+  &__btn {
+    @include coloredBtn;
+    width: 100%;
+    max-width: 296px;
+  }
+
+  &__btn--mobile {
+    display: block;
+    margin: auto;
+    @include tablet {
+      display: none;
+    }
+  }
+
+  &__btn--desktop {
+    display: none;
+    @include tablet {
+      padding: 22px 31.5px;
+      display: block;
+      max-width: 187px;
+    }
+  }
+}
+
+.promo-top {
+  margin-top: 10px;
+  &__back {
+    @include promoBackground;
+    background-image: url(../../img/promo-mobile.webp);
+
+    @include mobile {
+      min-height: 250px;
+    }
+
+    @include tablet {
+      min-height: 400px;
+    }
+
+    @include laptop {
+      background-image: url(../../img/promo-laptop.webp);
+    }
+
+    @include desktop {
+      background-image: url(../../img/promo-desktop.webp);
+    }
+  }
+
+  &__title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--secondary-text);
+
+    @include mobile {
+      font-size: 24px;
+      max-width: 300px;
+    }
+
+    @include tablet {
+      font-size: 48px;
+      margin-bottom: 50px;
+      max-width: 550px;
+    }
+  }
+}
+
+.promo-bottom {
+  &__back {
+    @include promoBackground;
+    background-image: url(../../img/promo-2-tablet.webp);
+
+    @include mobile {
+      min-height: 250px;
+    }
+
+    @include tablet {
+      min-height: 600px;
+    }
+
+    @include laptop {
+      background-image: url(../../img/promo-2-laptop.webp);
+    }
+
+    @include desktop {
+      background-image: url(../../img/promo-2-desktop.webp);
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    max-width: 187px;
+    font-family: var(--font-accent);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--accent-3);
+
+    @include mobile {
+      max-width: 300px;
+      font-size: 32px;
+    }
+
+    @include tablet {
+      margin-bottom: 50px;
+      max-width: 508px;
+      font-size: 60px;
+    }
+
+    &--caption {
+      font-family: var(--font-main);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--page-bg);
+
+      @include tablet {
+        font-size: 48px;
+      }
+    }
+  }
+}

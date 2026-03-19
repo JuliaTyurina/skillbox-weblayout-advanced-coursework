@@ -1,0 +1,95 @@
+.rating {
+  @include sectionGap;
+
+  &__title {
+    @include sectionTitle;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--card-gap-mobile);
+
+    @include tablet {
+      gap: var(--card-gap-tablet);
+    }
+
+    @include laptop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+
+.rating-card {
+  @include card;
+  padding: 48px var(--card-padding-mobile) var(--card-padding-mobile);
+  display: none;
+
+  &:nth-child(-n + 6) {
+    display: flex;
+  }
+
+  @include mobile {
+    padding: 49px var(--card-padding-tablet) var(--card-padding-tablet);
+  }
+
+  @include desktop {
+    &:nth-child(-n + 8) {
+      display: flex;
+      padding: 52px var(--card-padding-tablet) var(--card-padding-tablet);
+    }
+  }
+
+  &__wrapper {
+    margin: auto;
+    height: 43px;
+
+    @include mobile {
+      height: 140px;
+    }
+
+    @include desktop {
+      height: 137px;
+    }
+  }
+
+  &__descr {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    @include tablet {
+      gap: 24px;
+    }
+  }
+
+  &__title {
+    @include ratingCardTitle;
+  }
+
+  &__price {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--secondary-elem);
+  }
+
+  &__btn {
+    @include borderedBtn;
+    padding: 12px 25px;
+    align-self: center;
+
+    @include mobile {
+      padding: 19px 35px;
+      align-self: flex-start;
+    }
+  }
+
+  &__star {
+    @include ratingStarAbsolute;
+  }
+}

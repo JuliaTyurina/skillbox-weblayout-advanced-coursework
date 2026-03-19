@@ -1,0 +1,18 @@
+.container {
+  padding: 0 var(--container-padding-mobile);
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+
+  @include tablet {
+    padding: 0 var(--container-padding-tablet);
+  }
+
+  @include laptop {
+    padding: 0 var(--container-padding-laptop);
+  }
+
+  @include desktop {
+    padding: 0 var(--container-padding-mobile);
+  }
+}

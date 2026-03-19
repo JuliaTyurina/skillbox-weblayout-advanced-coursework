@@ -1,0 +1,704 @@
+@import "./vars";
+
+@mixin mobile() {
+  @media (min-width: $mobile-size) {
+    @content;
+  }
+}
+
+@mixin tablet() {
+  @media (min-width: $tablet-size) {
+    @content;
+  }
+}
+
+@mixin laptop() {
+  @media (min-width: $laptop-size) {
+    @content;
+  }
+}
+
+@mixin desktop() {
+  @media (min-width: $desktop-size) {
+    @content;
+  }
+}
+
+@mixin btn {
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1;
+  text-align: center;
+  border-radius: 10px;
+}
+
+@mixin coloredBtn {
+  @include btn;
+  padding: 22px 47px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent-1);
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    background: var(--accent-1-light);
+  }
+
+  &:focus-visible {
+    background: var(--accent-1-light);
+  }
+
+  &:focus {
+    background: var(--accent-1-light);
+    outline: 1px solid var(--accent-1-dark);
+  }
+
+  &:active {
+    background: var(--accent-1-dark);
+    border: none;
+  }
+
+  &:disabled {
+    color: var(--secondary-text);
+    background: var(--footer-bg);
+    border: none;
+  }
+}
+
+@mixin borderedBtn {
+  @include btn;
+  padding: 19px 35px;
+  max-width: max-content;
+  font-weight: 600;
+  color: var(--accent-1);
+  outline: 2px solid var(--accent-1);
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    color: var(--page-bg);
+    background: var(--accent-1);
+  }
+
+  &:focus-visible {
+    color: var(--page-bg);
+    background: var(--accent-1-light);
+    outline: 2px solid var(--accent-1-dark);
+  }
+
+  &:focus {
+    color: var(--page-bg);
+    background: var(--accent-1-light);
+    outline: 2px solid var(--accent-1-dark);
+  }
+
+  &:active {
+    color: var(--page-bg);
+    background: var(--accent-1-dark);
+    outline: 2px solid var(--accent-1-dark);
+  }
+
+  &:disabled {
+    color: var(--secondary-text);
+    background: var(--footer-bg);
+  }
+}
+
+@mixin textLink {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-color);
+  transition: color 0.3s ease, background 0.3s ease;
+
+  &:hover {
+    color: var(--accent-1);
+  }
+
+  &:focus-visible {
+    color: var(--accent-1);
+  }
+
+  &:focus {
+    color: var(--text-color);
+    background: var(--accent-1-back);
+  }
+
+  &:active {
+    color: var(--accent-1-dark);
+    background: transparent;
+  }
+}
+
+@mixin textLinkLight {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--secondary-text);
+  transition: color 0.3s ease, background 0.3s ease;
+
+  &:hover {
+    color: var(--accent-1);
+  }
+
+  &:focus-visible {
+    color: var(--accent-1);
+  }
+
+  &:focus {
+    color: var(--accent-1-dark);
+    background: var(--accent-1-back);
+  }
+
+  &:active {
+    color: var(--accent-1-dark);
+    background: transparent;
+  }
+}
+
+@mixin searchInput {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-color);
+  background: var(--card-bg);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: var(--footer-bg);
+  }
+
+  &:focus-visible {
+    background: var(--footer-bg);
+  }
+
+  &:focus {
+    outline: 2px solid var(--accent-1);
+    background: var(--accent-1-search);
+  }
+
+  &:active {
+    outline: none;
+    background: var(--card-bg);
+
+    ~ .search__icon {
+      path {
+        fill: var(--accent-1);
+      }
+    }
+  }
+}
+
+@mixin phoneLink {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--accent-2);
+  transition: color 0.3s ease, background 0.3s ease;
+
+  path {
+    fill: var(--accent-2);
+    transition: fill 0.3s ease;
+  }
+
+  &:hover {
+    color: var(--accent-2-mid);
+
+    path {
+      fill: var(--accent-2-mid);
+    }
+  }
+
+  &:focus-visible {
+    color: var(--accent-2-mid);
+
+    path {
+      fill: var(--accent-2-mid);
+    }
+  }
+
+  &:focus {
+    color: var(--accent-2);
+    background: var(--accent-2-light);
+
+    path {
+      fill: var(--accent-2);
+    }
+  }
+
+  &:active {
+    color: var(--accent-2-dark);
+    background: transparent;
+
+    path {
+      fill: var(--accent-2-dark);
+    }
+  }
+}
+
+@mixin iconLink {
+  path {
+    fill: var(--accent-1);
+    transition: fill 0.3s ease;
+  }
+
+  &:hover {
+    path {
+      fill: var(--accent-1-light);
+    }
+  }
+
+  &:focus-visible {
+    path {
+      fill: var(--accent-1-light);
+    }
+  }
+
+  &:focus {
+    background: var(--accent-1-light);
+
+    path {
+      fill: var(--page-bg);
+    }
+  }
+
+  &:active {
+    background: transparent;
+    path {
+      fill: var(--accent-1-dark);
+    }
+  }
+}
+
+@mixin agreementLink {
+  color: var(--accent-1);
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: var(--accent-1-light);
+  }
+
+  &:focus-visible {
+    color: var(--accent-1-light);
+  }
+
+  &:focus {
+    color: var(--accent-1-light);
+  }
+
+  &:active {
+    color: var(--accent-1-dark);
+  }
+
+  &:disabled {
+    color: var(--secondary-text);
+  }
+}
+
+@mixin topCardBtn($selector) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--accent-1);
+
+  span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &--text {
+    position: relative;
+    transition: color 0.3s ease;
+
+    &:before {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent-1);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+  }
+
+  circle,
+  path {
+    stroke: var(--accent-1);
+    transition: stroke 0.3s ease, fill 0.3s ease;
+  }
+
+  &:hover {
+    path {
+      stroke: var(--page-bg);
+    }
+
+    circle {
+      fill: var(--accent-1);
+    }
+
+    > .#{$selector}--text {
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  &:focus-visible {
+    path {
+      stroke: var(--page-bg);
+    }
+
+    circle {
+      fill: var(--accent-1);
+    }
+
+    > .#{$selector}--text {
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  &:focus {
+    path {
+      stroke: var(--page-bg);
+    }
+
+    circle {
+      fill: var(--accent-1-light);
+    }
+
+    > .top-card__link--text {
+      &::before {
+        opacity: 1;
+      }
+    }
+  }
+
+  &:active {
+    path {
+      stroke: var(--page-bg);
+    }
+
+    circle {
+      fill: var(--accent-1-dark);
+      stroke: var(--accent-1-dark);
+    }
+
+    > .top-card__link--text {
+      color: var(--accent-1-dark);
+      &::before {
+        background: var(--accent-1-dark);
+        opacity: 1;
+      }
+    }
+  }
+}
+
+@mixin socialsLink {
+  transition: background 0.3s ease;
+  path {
+    transition: fill 0.3s ease;
+  }
+
+  &:hover {
+    path {
+      fill: var(--accent-1);
+    }
+  }
+
+  &:focus-visible {
+    path {
+      fill: var(--accent-1);
+    }
+  }
+
+  &:focus {
+    background: var(--accent-1-light);
+    path {
+      fill: var(--page-bg);
+    }
+  }
+
+  &:active {
+    background: transparent;
+    path {
+      fill: var(--accent-1-dark);
+    }
+  }
+}
+
+@mixin checkbox($width: 14px, $height: 14px) {
+  &--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--card-bg);
+    }
+  }
+
+  &--visible {
+    position: relative;
+    display: block;
+    width: $width;
+    // max-width: $width;
+    height: $height;
+    background: var(--page-bg);
+    outline: 1px solid var(--secondary-text);
+    border-radius: 2px;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--card-bg);
+    }
+
+    &::after {
+      content: "✔";
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: $width;
+      height: $height;
+      top: 0px;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+      font-size: calc($width / 1.3);
+      color: var(--page-bg);
+      outline: 1px solid var(--accent-1);
+      border-radius: 2px;
+      background: var(--accent-1);
+      transition: opacity 0.3s ease, background 0.3s ease, outline 0.3 ease;
+    }
+  }
+
+  &--hidden:checked + &--visible::after {
+    opacity: 1;
+  }
+}
+
+@mixin paginationLink {
+  padding: 6px 9px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-1);
+  background: var(--page-bg);
+  border: 2px solid var(--accent-1);
+  border-radius: 10px;
+  transition: background 0.3s ease, color 0.3s ease;
+
+  &:hover {
+    color: var(--page-bg);
+    background: var(--accent-1);
+  }
+
+  &:focus-visible {
+    color: var(--page-bg);
+    background: var(--accent-1-light);
+    outline: 2px solid var(--accent-1-dark);
+  }
+
+  &:focus {
+    color: var(--page-bg);
+    background: var(--accent-1-light);
+    border: 2px solid var(--accent-1-dark);
+  }
+
+  &:active {
+    color: var(--page-bg);
+    background: var(--accent-1-dark);
+    border: 2px solid var(--accent-1-dark);
+  }
+}
+
+@mixin sectionGap {
+  margin-bottom: 70px;
+}
+
+@mixin sectionTitle {
+  margin-bottom: 26px;
+  font-family: "Open Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+
+  @include tablet {
+    font-size: 32px;
+  }
+}
+
+@mixin card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap-mobile);
+  background: var(--card-bg);
+  border-radius: 10px;
+}
+
+@mixin cardTitle {
+  font-family: "Open Sans", sans-serif;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+}
+
+@mixin specialsTitle {
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-color);
+}
+
+@mixin ratingCardTitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+@mixin ratingStar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  svg {
+    width: 16px;
+    height: 15px;
+  }
+
+  .star__rate {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--accent-2);
+  }
+}
+
+@mixin ratingStarAbsolute {
+  @include ratingStar;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+
+  svg {
+    width: 13px;
+    height: 12px;
+  }
+
+  @include mobile {
+    top: 30px;
+    left: 30px;
+
+    svg {
+      width: 16px;
+      height: 15px;
+    }
+  }
+
+  .star__rate {
+    font-size: 12px;
+
+    @include mobile {
+      font-size: 16px;
+    }
+  }
+}
+
+@mixin priceNormal {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--accent-2);
+}
+
+@mixin priceDiscount {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.3;
+  text-decoration: line-through;
+  color: var(--secondary-text);
+}
+
+@mixin promoBackground {
+  margin-bottom: 32px;
+  padding: 30px 0;
+  min-height: 210px;
+  background-color: var(--card-bg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: 51% 100%;
+
+  @include tablet {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+  }
+}
+
+@mixin topCategory {
+  padding: var(--card-padding-tablet);
+  height: 332px;
+
+  @include tablet {
+    height: 511px;
+  }
+
+  .top-card__wrapper {
+    gap: 14px;
+  }
+
+  .top-card__categories {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+
+    @include tablet {
+      gap: 30px;
+    }
+  }
+
+  .top-card__category {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--secondary-elem);
+  }
+
+  .top-card__title {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text-color);
+  }
+
+  .top-card__img {
+    height: 212px;
+
+    @include tablet {
+      height: 308px;
+      object-fit: contain;
+      object-position: left;
+    }
+  }
+}

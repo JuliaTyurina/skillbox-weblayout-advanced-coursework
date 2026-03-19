@@ -1,0 +1,31 @@
+.pagination {
+    grid-column: span 2;
+  
+    @include tablet {
+      grid-column: span 12;
+    }
+  
+    @include desktop {
+      grid-column: 4/13;
+      grid-row: 11;
+  
+    }
+  
+    &__list {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+  
+    &__item {
+      @include laptop {
+          &:last-child {
+              display: none
+          }
+      }
+    }
+  
+    &__link {
+      @include paginationLink;
+    }
+  }

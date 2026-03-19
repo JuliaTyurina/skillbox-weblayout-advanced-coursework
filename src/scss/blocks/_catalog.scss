@@ -1,0 +1,79 @@
+.goods {
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+
+    @include tablet {
+      grid-template-columns: repeat(12, 1fr);
+      // gap: 24px;
+    }
+
+    @include desktop {
+      grid-template-rows: repeat(11, auto);
+      // gap: 32px;
+    }
+  }
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: span 2;
+
+  @include tablet {
+    grid-column: span 12;
+  }
+
+  @include desktop {
+    grid-column: span 9;
+    grid-template-rows: subgrid;
+    grid-row: span 10;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: span 2;
+    gap: var(--card-gap-mobile);
+
+    @include tablet {
+      grid-column: span 12;
+      gap: var(--card-gap-tablet);
+    }
+
+    @include desktop {
+      grid-column: span 9;
+      grid-template-rows: subgrid;
+      grid-row: span 10;
+    }
+  }
+
+  &__card {
+    @include tablet {
+      grid-column: span 6;
+      gap: var(--card-gap-tablet);
+    }
+
+    @include laptop {
+      grid-column: span 4;
+    }
+
+    @include desktop {
+      grid-column: span 3;
+      grid-row: span 3;
+    }
+
+    &.rating-card {
+      &:nth-child(-n + 6) {
+        display: flex;
+      }
+
+      @include laptop {
+        &:nth-child(-n + 9) {
+          display: flex;
+        }
+      }
+    }
+  }
+}

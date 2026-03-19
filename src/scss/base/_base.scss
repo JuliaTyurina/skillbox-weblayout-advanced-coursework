@@ -1,0 +1,17 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-color);
+  background-color: var(--page-bg);
+}
+
+.main {
+  @include sectionGap
+}

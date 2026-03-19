@@ -1,0 +1,51 @@
+.similar {
+  &__title {
+    @include specialsTitle;
+    margin-bottom: 24px;
+    line-height: 1.3;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--card-gap-mobile);
+
+    @include tablet {
+      gap: var(--card-gap-tablet);
+    }
+
+    @include laptop {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include desktop {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__card {
+    &.rating-card {
+      display: none;
+
+      &:nth-child(-n + 2) {
+        display: flex;
+      }
+
+      @include laptop {
+        &:nth-child(-n + 3) {
+          display: flex;
+        }
+      }
+
+      @include desktop {
+        &:nth-child(-n + 4) {
+          display: flex;
+        }
+      }
+    }
+
+    &__star {
+      @include ratingStarAbsolute;
+    }
+  }
+}

@@ -1,0 +1,180 @@
+.top {
+  @include sectionGap;
+
+  &__title {
+    @include sectionTitle;
+  }
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--card-gap-mobile);
+    row-gap: var(--card-gap-tablet);
+    grid-auto-flow: dense;
+
+    @include tablet {
+      column-gap: var(--card-gap-tablet);
+    }
+
+    @include laptop {
+      grid-template-columns: repeat(6, 1fr);
+    }
+  }
+}
+
+.top-card {
+  position: relative;
+  height: 206px;
+  padding: var(--card-padding-mobile);
+  background-color: var(--card-bg);
+  border-radius: 10px;
+
+  @include tablet {
+    height: 511px;
+    padding: var(--card-padding-tablet);
+  }
+
+  @include laptop {
+    grid-column: span 2;
+  }
+
+  @include desktop {
+    height: 405px;
+  }
+
+  &:nth-child(1) {
+    @include topCategory;
+    grid-column: span 2;
+
+    @include laptop {
+      grid-column: span 4;
+    }
+    @include desktop {
+      grid-column: span 3;
+    }
+  }
+
+  &:nth-child(3) {
+
+    @include laptop {
+      grid-column: 3/5;
+    }
+
+    @include desktop {
+    @include topCategory;
+        grid-column: 4/7;
+        grid-row: 1/2;
+      }
+  }
+
+  &__wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    z-index: 1;
+
+    @include tablet {
+      gap: 14px;
+    }
+  }
+
+  &__categories {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @include tablet {
+      flex-direction: row;
+      gap: 30px;
+    }
+  }
+
+  &__category {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--secondary-text);
+
+    @include tablet {
+      font-size: 14px;
+    }
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  &__title {
+    display: flex;
+    align-items: flex-end;
+    width: min-content;
+    gap: 5px;
+    font-size: 16px;
+    font-weight: 400;
+
+    @include tablet {
+      font-size: 24px;
+      width: max-content;
+    }
+  }
+
+  &__btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &--mobile {
+      @include tablet {
+        display: none;
+      }
+    }
+
+    &--tablet {
+      @include tablet {
+        display: flex;
+      }
+    }
+  }
+
+  &__link {
+    @include topCardBtn(top-card__link);
+  }
+
+  &__ref {
+    display: none;
+
+    @include tablet {
+      display: flex;
+      align-items: center;
+      margin-top: auto;
+    }
+  }
+
+
+  &__img {
+    position: absolute;
+    left: 0;
+    bottom: 16px;
+    width: 100%;
+    height: 104px;
+    object-position: left bottom;
+
+    @include tablet {
+      bottom: 88px;
+      width: 90%;
+      height: 296px;
+      object-fit: cover;
+      object-position: 110%;
+    }
+
+    @include desktop {
+      height: 202px;
+      object-fit: contain;
+      object-position: left;
+    }
+  }
+}
